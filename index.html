@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Download Chase Offers</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface-2:#eef2f6; --ink:#0e1a2b; --muted:#526176;
+    --line:#d7dee7; --navy:#0b2341; --navy-2:#0f3059; --blue:#117aca; --blue-dark:#0b5fa3;
+    --green:#137547; --green-bg:#e6f4ec; --amber:#8a5a00; --amber-bg:#fdf3d7;
+    --red:#9e2b25; --red-bg:#fdecea; --radius:14px;
+    --shadow:0 10px 30px rgba(11,35,65,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0c1219; --surface:#141e2b; --surface-2:#1a2738; --ink:#e8eef5; --muted:#9fb0c3;
+      --line:#2a3a4f; --navy:#dbeafe; --navy-2:#bfdbfe; --blue:#4db2ff; --blue-dark:#7cc4ff;
+      --green:#5fd39a; --green-bg:#123324; --amber:#f2c14e; --amber-bg:#332a10; --red:#ff9a94; --red-bg:#3a1714;
+      --shadow:0 10px 30px rgba(0,0,0,.35); }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}
+  a{color:var(--blue-dark)}
+  button,[role="button"],summary,input:not([type="checkbox"]){min-height:44px}
+  .wrap{max-width:980px;margin:0 auto;padding:0 18px 56px}
+  /* header */
+  .hero{padding:36px 0 8px}
+  .kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--blue-dark);margin:0 0 10px}
+  h1{font-size:clamp(32px,6vw,52px);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px;font-weight:800;color:var(--ink)}
+  .lede{font-size:18px;color:var(--muted);max-width:680px;margin:0}
+  .lede strong{color:var(--ink)}
+  .pill-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+  .pill{font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+  /* install card */
+  .install{margin-top:26px;background:var(--navy);color:#fff;border-radius:18px;padding:26px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  @media (prefers-color-scheme: dark){ .install{background:#132a4a;border:1px solid var(--line)} }
+  .install h2{margin:0 0 6px;font-size:24px;letter-spacing:-.02em}
+  .install p{margin:0;color:#c7d6e8;max-width:620px}
+  .drag-zone{margin-top:20px;background:rgba(255,255,255,.08);border:1.5px dashed rgba(255,255,255,.45);border-radius:14px;padding:22px;text-align:center}
+  .bookmarklet{display:inline-flex;align-items:center;gap:10px;background:#fff;color:#0b2341 !important;text-decoration:none;font-weight:800;font-size:18px;padding:16px 22px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,.25);cursor:grab;user-select:none}
+  .bookmarklet:active{cursor:grabbing}
+  .bookmarklet .arr{font-size:20px}
+  .drag-hint{margin-top:12px;font-size:14px;color:#c7d6e8}
+  .drag-hint kbd{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);border-bottom-width:2px;border-radius:6px;padding:1px 7px;font-family:inherit;font-size:13px}
+  .install-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+  .btn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:600;border-radius:10px;padding:10px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+  .btn:hover{border-color:var(--blue)}
+  .btn-light{background:rgba(255,255,255,.10);color:#fff;border-color:rgba(255,255,255,.3)}
+  .btn-light:hover{border-color:#fff}
+  .btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-dark)}
+  .copy-note{font-size:13px;color:#9fb6d1;min-height:20px;margin-top:8px}
+  /* sections */
+  section{margin-top:34px}
+  h2.sec{font-size:24px;letter-spacing:-.02em;margin:0 0 6px}
+  .sec-sub{color:var(--muted);margin:0 0 16px;max-width:700px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 2px 10px rgba(11,35,65,.04)}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media (max-width:760px){.steps{grid-template-columns:1fr}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+  .step-num{width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px;margin-bottom:10px}
+  @media (prefers-color-scheme: dark){.step-num{background:var(--blue);color:#06121f}}
+  .step h3{margin:0 0 6px;font-size:16px}
+  .step p{margin:0;color:var(--muted);font-size:14.5px}
+  .step code, .card code{font-family:"IBM Plex Mono",monospace;font-size:.88em;background:var(--surface-2);padding:1px 6px;border-radius:6px;word-break:break-all}
+  /* drop zone */
+  .drop{border:2px dashed var(--line);border-radius:var(--radius);background:var(--surface);padding:28px 20px;text-align:center;transition:border-color .15s, background .15s}
+  .drop.over{border-color:var(--blue);background:var(--surface-2)}
+  .drop h3{margin:0 0 6px;font-size:18px}
+  .drop p{margin:0 auto;color:var(--muted);max-width:520px;font-size:14.5px}
+  .drop .btn{margin-top:16px}
+  .status{margin-top:14px;font-size:14.5px;border-radius:10px;padding:12px 14px;display:none}
+  .status.show{display:block}
+  .status.ok{background:var(--green-bg);color:var(--ink);border:1px solid var(--green)}
+  .status.err{background:var(--red-bg);color:var(--ink);border:1px solid var(--red)}
+  .stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+  .stat{background:var(--surface-2);border-radius:10px;padding:10px 14px;font-size:14px}
+  .stat b{font-size:18px;display:block;line-height:1.1}
+  /* two col */
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:760px){.cols{grid-template-columns:1fr}}
+  .cols h3{margin:0 0 10px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .cols ul{margin:0;padding-left:20px;color:var(--muted);font-size:14.5px}
+  .cols li{margin:5px 0}
+  .cols li b{color:var(--ink)}
+  .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  /* code */
+  pre{background:#0b2341;color:#dbeafe;border-radius:12px;padding:16px;overflow:auto;font-family:"IBM Plex Mono",monospace;font-size:12.5px;line-height:1.6;margin:0}
+  @media (prefers-color-scheme: dark){pre{background:#0a0f16;border:1px solid var(--line)}}
+  .code-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+  .code-head span{font-weight:700;font-size:14px}
+  details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:4px 16px;margin-top:10px}
+  summary{cursor:pointer;font-weight:700;padding:10px 0;display:flex;align-items:center}
+  details p, details li{color:var(--muted);font-size:14.5px}
+  details ul{padding-left:20px}
+  .endpoint{font-family:"IBM Plex Mono",monospace;font-size:12px;word-break:break-all;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--muted)}
+  footer{margin-top:40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:16px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:760px){ pre{white-space:pre-wrap;word-break:break-word} }
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Chase Offers · Rewards, safely</p>
+    <h1>Make the most of your Chase rewards – without ever letting an AI into your bank.</h1>
+    <p class="lede">Chase Offers only pay out if they're activated before they expire, and most people never see most of theirs. You sign in to Chase yourself, click one bookmark, and it does two jobs: <strong>activates every offer that still says “Add to card”</strong>, then downloads a small <strong>chase-offers-YYYY-MM-DD.json</strong> file – account nickname, merchant, category, reward, status, dates, and terms, with session tokens, account numbers and IDs, and tracking links stripped out. Hand that file to any AI and it can tell you what's worth using, what's expiring, and what you'd actually spend at. <strong>The AI never signs in to your banking. It only ever reads the one cleaned file you choose to hand it.</strong></p>
+    <div class="pill-row" aria-label="Key facts">
+      <span class="pill">Works on the Chase Offers hub, signed in</span>
+      <span class="pill">Activates + downloads in one click</span>
+      <span class="pill">132 offers: 730 KB raw → 101 KB clean</span>
+      <span class="pill">Nothing is uploaded anywhere</span>
+    </div>
+  </header>
+
+  <!-- PURPOSE -->
+  <section aria-labelledby="why-h" style="margin-top:26px">
+    <h2 class="sec" id="why-h">Why this exists</h2>
+    <div class="cols">
+      <div class="card">
+        <h3><span class="dot" style="background:var(--blue)"></span> Don't leave rewards on the table</h3>
+        <ul>
+          <li>An offer you never activate pays <b>nothing</b> – and with 100+ offers at a time, nobody clicks through them all by hand.</li>
+          <li>Good offers <b>expire quietly</b>: cash back at places you already shop, gone because nobody flagged the deadline.</li>
+          <li>So: <b>activate everything in one pass</b>, then let an AI read the list and surface what's actually relevant to your spending – before it expires, not after.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--green)"></span> The safe way to bring AI to bank data</h3>
+        <ul>
+          <li>The alternative – letting an AI agent browse <b>while signed in to your bank</b> – hands it your live session. A manipulated page, email, or prompt could steer an agent holding that session into actions you'd never approve.</li>
+          <li>A file can't do any of that. The cleaned JSON has <b>no session, no tokens, no credentials, no account numbers</b> – it can only be read.</li>
+          <li>And <b>you stay the gatekeeper</b>: nothing reaches an AI until you download the file and deliberately attach it, and you can open it and check exactly what's inside first.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <div class="install" id="install">
+    <h2>1 – Drag this to your bookmarks bar</h2>
+    <p>If you don't see a bookmarks bar, press <strong style="color:#fff">Ctrl + Shift + B</strong> (Windows) or <strong style="color:#fff">Cmd + Shift + B</strong> (Mac) first, then drag the button below onto it.</p>
+    <div class="drag-zone">
+      <a class="bookmarklet" id="bookmarklet" href="#" draggable="true" title="Drag me to your bookmarks bar">
+        <span class="arr" aria-hidden="true">↓</span> Download Chase Offers
+      </a>
+      <p class="drag-hint">Drag it up to the bar – don't just click it here. Clicking it on this page does nothing useful; it only works on the Chase Offers hub, after you've signed in.</p>
+    </div>
+    <div class="install-actions">
+      <button class="btn btn-light" id="copyBtn" type="button">Copy bookmarklet code instead</button>
+      <a class="btn btn-light" href="#manual">Manual install steps</a>
+      <a class="btn btn-light" href="#cleaner">Already have a raw export? Clean it ↓</a>
+    </div>
+    <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+  </div>
+
+  <!-- HOW TO USE -->
+  <section aria-labelledby="use-h">
+    <h2 class="sec" id="use-h">2 – Use it on Chase</h2>
+    <p class="sec-sub">Start on the Offers hub, signed in. The bookmarklet talks only to Chase, using the login you already have in that tab.</p>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><h3>Open the Offers hub &amp; sign in</h3><p>Go to the <a href="https://secure.chase.com/web/auth/dashboard#/dashboard/merchantOffers/offer-hub" target="_blank" rel="noopener">Chase Offers hub</a> and sign in as normal, so you can see your offers list. Stay on that page.</p></div>
+      <div class="step"><div class="step-num">2</div><h3>Click the bookmark – it activates first</h3><p>Click <b>Download Chase Offers</b> in your bookmarks bar. It scrolls through the hub clicking every <b>“Add to card”</b> button it finds, one every couple of seconds – exactly the clicks you'd make yourself, just all of them. A counter in the corner shows progress. Leave the tab alone while it works.</p></div>
+      <div class="step"><div class="step-num">3</div><h3>Then it downloads – share the file</h3><p>Once nothing is left to activate, it fetches the full offers list and downloads <code>chase-offers-YYYY-MM-DD.json</code>. Attach that file to your AI chat. No Chase tab, password, or session is ever shared.</p></div>
+    </div>
+    <p style="margin-top:12px;color:var(--muted);font-size:14px">Activating an offer only enrolls it – it pays out only if you later spend at that merchant, and it never charges anything. For the download, it asks Chase for every status – new, activated, and served – from this endpoint:</p>
+    <p class="endpoint">https://secure.chase.com/svc/gw/mkt/secure/gateway/ccb/marketing/offer-management/digital-customer-targeted-offers/v3/customer-offers?offer-count=&amp;offerStatusNameList=NEW,ACTIVATED,SERVED&amp;source-application-system-name=CHASE_WEB&amp;source-request-component-name=OFFERS_HUB_ALL</p>
+  </section>
+
+  <!-- CLEANER -->
+  <section aria-labelledby="cleaner-h" id="cleaner">
+    <h2 class="sec" id="cleaner-h">Backup plan: clean a raw export</h2>
+    <p class="sec-sub">If you already saved the raw response (for example from your browser's Network tab) as <code>chaseoffers.json</code>, drop it here. The same cleaning runs entirely in this browser tab – the file is never uploaded – and you get the same clean download.</p>
+    <div class="drop" id="drop">
+      <h3>Drop your raw chaseoffers.json here</h3>
+      <p>Or pick it from your device. Raw exports contain a live session token and account identifiers, so don't share the raw file itself – only share the cleaned one.</p>
+      <label class="btn btn-primary" for="fileInput">Choose raw JSON file</label>
+      <input class="sr" type="file" id="fileInput" accept=".json,application/json" />
+      <div class="status" id="cleanStatus" role="status" aria-live="polite"></div>
+      <div class="stats" id="cleanStats" hidden>
+        <div class="stat"><b id="statCount">—</b> offers kept</div>
+        <div class="stat"><b id="statBefore">—</b> raw size</div>
+        <div class="stat"><b id="statAfter">—</b> clean size</div>
+        <div class="stat"><b id="statCut">—</b> smaller</div>
+      </div>
+      <div style="margin-top:14px" id="cleanActions" hidden>
+        <button class="btn btn-primary" id="downloadCleanBtn" type="button">Download cleaned file again</button>
+        <button class="btn" id="previewBtn" type="button">Preview first offers</button>
+      </div>
+      <pre id="previewBox" hidden style="margin-top:14px;text-align:left"></pre>
+    </div>
+  </section>
+
+  <!-- WHAT'S IN / OUT -->
+  <section aria-labelledby="what-h">
+    <h2 class="sec" id="what-h">What the clean file keeps – and drops</h2>
+    <p class="sec-sub">Tested against a real 132-offer export: every offer was ACTIVATED, and the cleaned file kept everything an AI needs to reason about value and expiry.</p>
+    <div class="cols">
+      <div class="card">
+        <h3><span class="dot" style="background:var(--green)"></span> Kept, per offer</h3>
+        <ul>
+          <li><b>Account nickname &amp; type</b> – e.g. CHASE COLLEGE · PERSONAL – at the top of the file and tagged on each offer, so the AI knows which account the offers belong to. The only account fields kept.</li>
+          <li><b>Merchant</b> name and <b>categories</b> (e.g. HEALTH, GAS, FOOD)</li>
+          <li><b>Headline &amp; summary</b> – e.g. “10% cash back”</li>
+          <li><b>Reward statement</b> in plain text, HTML stripped – the cash-back sentence, without the marketing copy Chase pads it with</li>
+          <li><b>Reward maths</b> – type, amount, max reward, minimum spend</li>
+          <li><b>Status</b> (NEW / ACTIVATED / SERVED), <b>start &amp; expiry</b>, days left</li>
+          <li><b>Terms</b> in plain text, tracking links removed</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3><span class="dot" style="background:var(--red)"></span> Stripped out</h3>
+        <ul>
+          <li><b>Session token</b> (<code>customerOfferSessionTokenIdentifier</code>)</li>
+          <li><b>Account &amp; party IDs</b> – digital account identifier, masked account number, enterprise party ID (only the nickname and product type above are kept)</li>
+          <li><b>Tracking tokens</b> – impression tokens, recommendation IDs, offer IDs</li>
+          <li><b>Click-through URLs</b> with signed <code>l.cardlytics.com</code> parameters</li>
+          <li><b>Marketing copy, images, logos, and empty location fields</b> – bulk with no signal</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXAMPLE -->
+  <section aria-labelledby="ex-h">
+    <h2 class="sec" id="ex-h">What the AI receives</h2>
+    <p class="sec-sub">One offer, cleaned. The full file is just this shape repeated, plus a count and export date at the top.</p>
+    <div class="card" style="padding:16px">
+      <div class="code-head"><span>chase-offers-2026-11-29.json – one offer</span><button class="btn" id="copyExampleBtn" type="button">Copy example</button></div>
+      <pre id="exampleCode">{
+  "exportedAt": "2026-11-29T…Z",
+  "source": "Chase Offers",
+  "accounts": [
+    { "nickname": "CHASE COLLEGE", "productType": "PERSONAL" }
+  ],
+  "activatedViaBookmarklet": 0,
+  "count": 132,
+  "offers": [
+    {
+      "merchant": "CVS",
+      "status": "ACTIVATED",
+      "categories": ["HEALTH"],
+      "headline": "10% cash back",
+      "summary": "Earn 10% cash back on your CVS purchases!",
+      "reward": "Earn 10% cash back on all of your CVS purchases, until a $5.00 cash back maximum is reached.",
+      "rewardType": "PERCENTAGE",
+      "rewardAmount": 10,
+      "maxReward": 5,
+      "minSpend": 0,
+      "starts": "2026-11-01",
+      "expires": "2026-11-30",
+      "daysLeft": 1,
+      "terms": "Offer expires 11/30/2026. Offer valid in-store in the US and online…",
+      "account": "CHASE COLLEGE"
+    }
+    // …131 more
+  ]
+}</pre>
+      <p style="margin:10px 2px 0;color:var(--muted);font-size:14px">Good prompts once you have it: <em>“Which of these expire this week?”</em> · <em>“Which match places I actually shop?”</em> · <em>“What's the most cash back I could realistically get this month?”</em></p>
+    </div>
+  </section>
+
+  <!-- MANUAL + TROUBLESHOOTING -->
+  <section aria-labelledby="manual-h" id="manual">
+    <h2 class="sec" id="manual-h">Manual install &amp; troubleshooting</h2>
+    <details>
+      <summary>Can't drag? Install it manually</summary>
+      <ol style="color:var(--muted);font-size:14.5px;padding-left:20px">
+        <li>Click <b style="color:var(--ink)">Copy bookmarklet code</b> at the top of this page.</li>
+        <li>Create any new bookmark in your browser (right-click the bookmarks bar → Add page / Add bookmark).</li>
+        <li>Name it <b style="color:var(--ink)">Download Chase Offers</b>, paste the copied code as the URL / address, and save.</li>
+        <li>On phones, create the bookmark, then edit its URL and paste the code in – or just use the raw-export cleaner above instead.</li>
+      </ol>
+    </details>
+    <details>
+      <summary>Nothing happened when I clicked it</summary>
+      <ul>
+        <li>Check you're on the <b>Offers hub</b> page and still signed in – off Chase, the bookmarklet stops and tells you why; on another Chase page, it offers to take you to the hub (sign in, then click it again once the hub loads).</li>
+        <li>Don't switch tabs or click around while the activation counter is running – it clicks the buttons on the page in front of it.</li>
+        <li>Check your Downloads folder and allow downloads from chase.com if the browser blocked it.</li>
+        <li>If Chase shows “session expired”, sign in again and re-click. The bookmarklet uses your current tab's session; it never asks for a password.</li>
+        <li>Still stuck? Save the raw response from the endpoint above and run it through the cleaner on this page.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>Is this safe? What does the code actually do?</summary>
+      <p>It runs only when you click it, only in the Chase tab you clicked it in – and crucially, <b>you</b> are the one signed in, not an AI. First it clicks the hub's own “Add to card” buttons, one every couple of seconds, scrolling until none are left. Then it makes one request to the Chase offers endpoint listed above (the same one the Offers page itself uses), reshapes the answer in memory, and downloads the result. It sends nothing to any other site, stores nothing, and never sees or asks for your password. The full readable source is the code you copy from this page – read it before you install it if you like.</p>
+      <p>That's the whole point of the design: an AI given your bank login or live session could be manipulated into misusing it. An AI given this file can only read a list of offers – there's no session to hijack, because the file was stripped of tokens and account IDs before it ever left Chase's page.</p>
+      <p>Delete any <b>raw</b> export when you're done with it: unlike the cleaned file, the raw response includes a live session token.</p>
+    </details>
+    <details>
+      <summary>Some offers still show NEW in the downloaded file</summary>
+      <ul>
+        <li>Activation clicks are real clicks on Chase's own buttons, but Chase can take a few seconds to register each one. If the counter looked right but a few offers still show NEW, wait a minute and run the bookmarklet again – the second pass is quick when there's little left to activate.</li>
+        <li>If the activation counter stays at 0 even though you can see “Add to card” buttons, Chase may have changed the hub's layout. Activate those by hand this time, then re-run the bookmarklet – the download half still works – and use the raw-export cleaner above as a fallback.</li>
+      </ul>
+    </details>
+    <details>
+      <summary>I have more than one Chase card</summary>
+      <p>The endpoint returns every account in the response and the cleaner keeps offers from all of them, flattened into one list. If a future Chase response separates accounts differently, run it once per signed-in profile and share each cleaned file.</p>
+    </details>
+  </section>
+
+  <footer>
+    Unofficial personal tool – not affiliated with JPMorgan Chase. “Chase” is named only to describe where the bookmarklet runs. The bookmarklet and cleaner run locally in your browser; this page collects nothing.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Shared cleaning logic (also used, minified, in the bookmarklet) ---------- */
+  function stripHtml(s){
+    if(!s) return "";
+    var t = String(s);
+    t = t.replace(/<br\s*\/?>/gi, "\n").replace(/<\/p>/gi, "\n");
+    var d = document.createElement("textarea");
+    // strip tags first, then decode entities
+    t = t.replace(/<[^>]*>/g, " ");
+    d.innerHTML = t;
+    t = d.value;
+    return t.replace(/[ \t]+/g, " ").replace(/\n\s*\n+/g, "\n").trim();
+  }
+  function shortReward(s){
+    // rewardDescriptionText opens with the cash-back statement, then marketing
+    // copy and a repeat of the terms. Keep the statement (first sentence,
+    // up to 340 chars at a sentence/word boundary); terms travel separately.
+    if(!s) return "";
+    if(s.length <= 340) return s;
+    var i = s.indexOf(". ", 40);
+    if(i > 40 && i <= 340) return s.slice(0, i + 1);
+    var cut = s.slice(0, 340), j = cut.lastIndexOf(". ");
+    if(j > 60) return cut.slice(0, j + 1);
+    j = cut.lastIndexOf(" ");
+    return (j > 60 ? cut.slice(0, j) : cut).trim();
+  }
+  function usDate(ts){
+    // Chase timestamps are UTC, but offers run on US local time: an end of
+    // 2026-12-01T04:59:59Z is 11:59 PM on Nov 30 in New York. Slicing the
+    // UTC date would report the expiry a day late.
+    if(!ts) return "";
+    try{
+      return new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit"}).format(new Date(ts));
+    }catch(e){ return String(ts).slice(0,10); }
+  }
+  function cleanAccounts(data){
+    // Only the human-meaningful account labels: nickname + product type.
+    // digitalAccountIdentifier and maskedAccountNumber are never copied.
+    return ((data && data.digitalProfileAccounts) || []).map(function(a){
+      var o = { nickname: a.accountNickname || "", productType: a.accountProductClassificationName || "" };
+      if(a.accountGroupName) o.group = a.accountGroupName;
+      return o;
+    });
+  }
+  function cleanOffers(data){
+    var groups = (data && data.customerOffers) || [];
+    var accounts = cleanAccounts(data);
+    var mapOk = accounts.length === groups.length && accounts.length > 0;
+    var out = [];
+    groups.forEach(function(g, gi){
+      (g.offers || []).forEach(function(o){
+        var md = o.merchantDetails || {}, od = o.offerDetails || {}, dd = o.offerDisplayDetails || {};
+        var opts = (od.offerOptions || []).map(function(x){
+          return { rewardType: x.offerRewardTypeCode, rewardAmount: x.offerAmount, maxReward: x.maximumRewardOfferAmount, minSpend: x.minimumSpendingAmount };
+        });
+        var item = {
+          merchant: md.merchantName || "",
+          status: o.offerStatusName || "",
+          categories: (o.offerCategories || []).map(function(c){ return c.offerCategoryName; }).filter(Boolean),
+          headline: dd.offerHeaderText || dd.shortMessageText || "",
+          summary: stripHtml(dd.preMessageText || ""),
+          reward: shortReward(stripHtml(dd.rewardDescriptionText || dd.postMessageText || ""))
+        };
+        if(opts.length === 1){ item.rewardType = opts[0].rewardType; item.rewardAmount = opts[0].rewardAmount; item.maxReward = opts[0].maxReward; item.minSpend = opts[0].minSpend; }
+        else if(opts.length > 1){ item.rewardOptions = opts; }
+        item.starts = usDate(od.offerStartTimestamp || "");
+        item.expires = usDate(od.offerEndTimestamp || "");
+        if(typeof od.remainingDaysCount === "number") item.daysLeft = od.remainingDaysCount;
+        var terms = stripHtml(dd.termsAndConditionsText || "");
+        var fullReward = stripHtml(dd.rewardDescriptionText || dd.postMessageText || "");
+        if(terms && fullReward.indexOf(terms) === -1) item.terms = terms;
+        if(mapOk) item.account = accounts[gi].nickname;
+        out.push(item);
+      });
+    });
+    return { exportedAt: new Date().toISOString(), source: "Chase Offers", accounts: accounts, count: out.length, offers: out };
+  }
+  function fmtBytes(n){ if(n < 1024) return n + " B"; if(n < 1024*1024) return (n/1024).toFixed(1).replace(/\.0$/,"") + " KB"; return (n/1024/1024).toFixed(2) + " MB"; }
+  function downloadJson(obj, filename){
+    var blob = new Blob([JSON.stringify(obj, null, 2)], {type: "application/json"});
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+  }
+  function todayName(){ return "chase-offers-" + new Date().toISOString().slice(0,10) + ".json"; }
+
+  /* ---------- Bookmarklet source ---------- */
+  // Readable single-purpose script; assigned as a javascript: URL below.
+  var BOOKMARKLET = [
+    "(async function(){",
+    "var HUB='https://secure.chase.com/web/auth/dashboard#/dashboard/merchantOffers/offer-hub';",
+    "var URL_='https://secure.chase.com/svc/gw/mkt/secure/gateway/ccb/marketing/offer-management/digital-customer-targeted-offers/v3/customer-offers?offer-count=&offerStatusNameList=NEW,ACTIVATED,SERVED&source-application-system-name=CHASE_WEB&source-request-component-name=OFFERS_HUB_ALL';",
+    "function box(m,err){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;z-index:2147483647;right:16px;bottom:16px;max-width:360px;padding:14px 16px;border-radius:10px;font:14px/1.45 system-ui,sans-serif;color:#fff;background:'+(err?'#9e2b25':'#0b2341')+';box-shadow:0 10px 30px rgba(0,0,0,.3)';document.body.appendChild(d);return d}",
+    "function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}",
+    "function strip(s){if(!s)return '';var t=String(s).replace(/<br\\s*\\/?>/gi,'\\n').replace(/<[^>]*>/g,' ');var ta=document.createElement('textarea');ta.innerHTML=t;return ta.value.replace(/\\s+/g,' ').trim()}",
+    "function short(s){if(!s||s.length<=340)return s||'';var i=s.indexOf('. ',40);if(i>40&&i<=340)return s.slice(0,i+1);var c=s.slice(0,340),j=c.lastIndexOf('. ');if(j>60)return c.slice(0,j+1);j=c.lastIndexOf(' ');return (j>60?c.slice(0,j):c).trim()}",
+    "function ddate(ts){if(!ts)return '';try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts))}catch(e){return String(ts).slice(0,10)}}",
+    "if(!/(^|\\.)chase\\.com$/i.test(location.hostname)){var e=box('Open the Chase Offers hub and sign in first, then click this bookmark again.',true);setTimeout(function(){e.remove()},9000);return}",
+    "if(location.hash.indexOf('merchantOffers/offer-hub')===-1){box('This bookmarklet works on the Chase Offers hub: it activates every \\u201cAdd to card\\u201d offer there, then downloads the list as clean JSON. Taking you to the hub now \\u2014 sign in if asked, then click the bookmark again once it loads.');setTimeout(function(){location.assign(HUB)},2600);return}",
+    "var t=box('Starting\\u2026 first, activating any offers that still need it.');",
+    "var clicked=0;",
+    "try{",
+    "function findBtns(){return [].slice.call(document.querySelectorAll('button,a,[role=button]')).filter(function(el){if(el.disabled)return false;var t1=(el.textContent||'').replace(/\\s+/g,' ').trim();var t2=(el.getAttribute('aria-label')||'').replace(/\\s+/g,' ').trim();return /add to card/i.test(t1)||/add to card/i.test(t2)||/^activate$/i.test(t1)||/^activate$/i.test(t2)})}",
+    "var guard=0,empty=0;",
+    "while(guard++<250){var btns=findBtns();if(!btns.length){empty++;window.scrollTo(0,document.body.scrollHeight);await sleep(1300);if(empty>=2)break;continue}empty=0;var b=btns[0];try{b.scrollIntoView({block:'center'})}catch(x){}await sleep(300);b.click();clicked++;t.textContent='Activating offers\\u2026 '+clicked+' activated so far. Leave this tab alone until it finishes.';await sleep(1700)}",
+    "window.scrollTo(0,0);",
+    "}catch(x){}",
+    "t.textContent=clicked?('Activated '+clicked+' offer'+(clicked===1?'':'s')+'. Now fetching the full offers list\\u2026'):('Nothing needed activating. Fetching the full offers list\\u2026');",
+    "try{",
+    "var r=await fetch(URL_,{credentials:'include',headers:{Accept:'application/json'}});",
+    "if(!r.ok)throw new Error('Chase returned '+r.status+'. Sign in again and retry.');",
+    "var data=await r.json();var out=[];var accts=(data.digitalProfileAccounts||[]).map(function(a){var o={nickname:a.accountNickname||'',productType:a.accountProductClassificationName||''};if(a.accountGroupName)o.group=a.accountGroupName;return o});var mapOk=accts.length===(data.customerOffers||[]).length&&accts.length>0;",
+    "(data.customerOffers||[]).forEach(function(g,gi){(g.offers||[]).forEach(function(o){var md=o.merchantDetails||{},od=o.offerDetails||{},dd=o.offerDisplayDetails||{};var opts=(od.offerOptions||[]).map(function(x){return{rewardType:x.offerRewardTypeCode,rewardAmount:x.offerAmount,maxReward:x.maximumRewardOfferAmount,minSpend:x.minimumSpendingAmount}});var it={merchant:md.merchantName||'',status:o.offerStatusName||'',categories:(o.offerCategories||[]).map(function(c){return c.offerCategoryName}).filter(Boolean),headline:dd.offerHeaderText||dd.shortMessageText||'',summary:strip(dd.preMessageText||''),reward:short(strip(dd.rewardDescriptionText||dd.postMessageText||''))};if(opts.length===1){it.rewardType=opts[0].rewardType;it.rewardAmount=opts[0].rewardAmount;it.maxReward=opts[0].maxReward;it.minSpend=opts[0].minSpend}else if(opts.length>1){it.rewardOptions=opts}it.starts=ddate(od.offerStartTimestamp||'');it.expires=ddate(od.offerEndTimestamp||'');if(typeof od.remainingDaysCount==='number')it.daysLeft=od.remainingDaysCount;var tm=strip(dd.termsAndConditionsText||'');var fr=strip(dd.rewardDescriptionText||dd.postMessageText||'');if(tm&&fr.indexOf(tm)===-1)it.terms=tm;if(mapOk)it.account=accts[gi].nickname;out.push(it)})});",
+    "if(!out.length)throw new Error('No offers found in the Chase response. Open your Offers page once, then retry.');",
+    "var clean={exportedAt:new Date().toISOString(),source:'Chase Offers',accounts:accts,activatedViaBookmarklet:clicked,count:out.length,offers:out};",
+    "var blob=new Blob([JSON.stringify(clean,null,2)],{type:'application/json'});var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download='chase-offers-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);",
+    "t.textContent='Done \\u2014 '+clicked+' activated, '+out.length+' offers downloaded as a clean JSON file. No tokens or account IDs included.';setTimeout(function(){t.remove()},8000);",
+    "}catch(e){t.textContent='Activation finished ('+clicked+'), but the download failed: '+(e&&e.message?e.message:e);t.style.background='#9e2b25';setTimeout(function(){t.remove()},9000)}",
+    "})();"
+  ].join("");
+  var bookmarkletHref = "javascript:" + BOOKMARKLET;
+  var link = document.getElementById("bookmarklet");
+  link.setAttribute("href", bookmarkletHref);
+  link.addEventListener("click", function(e){
+    e.preventDefault();
+    var n = document.getElementById("copyNote");
+    n.textContent = "That's the install button – drag it to your bookmarks bar, then click it while you're on the Chase Offers hub, signed in.";
+  });
+
+  /* ---------- Copy helpers ---------- */
+  function copyText(text, noteEl, okMsg){
+    function done(){ noteEl.textContent = okMsg; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(); });
+    } else fallback();
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }catch(e){ noteEl.textContent = "Copy failed – long-press / right-click the drag button instead."; }
+      ta.remove();
+    }
+  }
+  document.getElementById("copyBtn").addEventListener("click", function(){
+    copyText(bookmarkletHref, document.getElementById("copyNote"), "Copied. Now create a new bookmark and paste this as its URL.");
+  });
+  document.getElementById("copyExampleBtn").addEventListener("click", function(){
+    copyText(document.getElementById("exampleCode").textContent, document.getElementById("copyNote"), "Example copied.");
+    document.getElementById("install").scrollIntoView({behavior:"smooth", block:"nearest"});
+  });
+
+  /* ---------- Raw-export cleaner ---------- */
+  var drop = document.getElementById("drop"), fileInput = document.getElementById("fileInput");
+  var statusEl = document.getElementById("cleanStatus"), statsEl = document.getElementById("cleanStats");
+  var actionsEl = document.getElementById("cleanActions"), previewBox = document.getElementById("previewBox");
+  var lastClean = null;
+
+  function showStatus(msg, ok){
+    statusEl.textContent = msg;
+    statusEl.className = "status show " + (ok ? "ok" : "err");
+  }
+  function handleFile(file){
+    if(!file) return;
+    var reader = new FileReader();
+    reader.onload = function(){
+      try{
+        var rawText = String(reader.result || "");
+        var data = JSON.parse(rawText);
+        if(!data.customerOffers) throw new Error("This doesn't look like a Chase offers response – no customerOffers list found.");
+        lastClean = cleanOffers(data);
+        if(!lastClean.count) throw new Error("The file parsed, but it contains no offers.");
+        var cleanText = JSON.stringify(lastClean, null, 2);
+        document.getElementById("statCount").textContent = lastClean.count;
+        document.getElementById("statBefore").textContent = fmtBytes(new Blob([rawText]).size);
+        document.getElementById("statAfter").textContent = fmtBytes(new Blob([cleanText]).size);
+        var before = new Blob([rawText]).size, after = new Blob([cleanText]).size;
+        document.getElementById("statCut").textContent = before ? Math.max(0, Math.round((1 - after/before)*100)) + "%" : "—";
+        statsEl.hidden = false; actionsEl.hidden = false; previewBox.hidden = true;
+        showStatus("Cleaned " + lastClean.count + " offers. Session token, account IDs, and tracking links removed – downloading the clean file now.", true);
+        downloadJson(lastClean, todayName());
+      }catch(e){
+        lastClean = null; statsEl.hidden = true; actionsEl.hidden = true;
+        showStatus("Couldn't clean that file: " + (e && e.message ? e.message : e), false);
+      }
+    };
+    reader.onerror = function(){ showStatus("Couldn't read that file.", false); };
+    reader.readAsText(file);
+  }
+  fileInput.addEventListener("change", function(){ handleFile(fileInput.files[0]); fileInput.value = ""; });
+  ["dragenter","dragover"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.add("over"); }); });
+  ["dragleave","drop"].forEach(function(ev){ drop.addEventListener(ev, function(e){ e.preventDefault(); drop.classList.remove("over"); }); });
+  drop.addEventListener("drop", function(e){ var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; handleFile(f); });
+  document.getElementById("downloadCleanBtn").addEventListener("click", function(){ if(lastClean) downloadJson(lastClean, todayName()); });
+  document.getElementById("previewBtn").addEventListener("click", function(){
+    if(!lastClean) return;
+    if(previewBox.hidden){
+      previewBox.textContent = JSON.stringify({count: lastClean.count, offers: lastClean.offers.slice(0,3)}, null, 2);
+      previewBox.hidden = false; this.textContent = "Hide preview";
+    } else { previewBox.hidden = true; this.textContent = "Preview first offers"; }
+  });
+})();
+</script>
+</body>
+</html>
