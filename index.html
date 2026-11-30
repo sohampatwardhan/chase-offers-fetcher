@@ -314,6 +314,10 @@
   </footer>
 </div>
 
+<script type="text/plain" id="bookmarklet-source">
+(async function(){var HUB='https://secure.chase.com/web/auth/dashboard#/dashboard/merchantOffers/offer-hub';var URL_='https://secure.chase.com/svc/gw/mkt/secure/gateway/ccb/marketing/offer-management/digital-customer-targeted-offers/v3/customer-offers?offer-count=&offerStatusNameList=NEW,ACTIVATED,SERVED&source-application-system-name=CHASE_WEB&source-request-component-name=OFFERS_HUB_ALL';function box(m,err){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;z-index:2147483647;right:16px;bottom:16px;max-width:360px;padding:14px 16px;border-radius:10px;font:14px/1.45 system-ui,sans-serif;color:#fff;background:'+(err?'#9e2b25':'#0b2341')+';box-shadow:0 10px 30px rgba(0,0,0,.3)';document.body.appendChild(d);return d}function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}function strip(s){if(!s)return '';var t=String(s).replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,' ');var ta=document.createElement('textarea');ta.innerHTML=t;return ta.value.replace(/\s+/g,' ').trim()}function short(s){if(!s||s.length<=340)return s||'';var i=s.indexOf('. ',40);if(i>40&&i<=340)return s.slice(0,i+1);var c=s.slice(0,340),j=c.lastIndexOf('. ');if(j>60)return c.slice(0,j+1);j=c.lastIndexOf(' ');return (j>60?c.slice(0,j):c).trim()}function ddate(ts){if(!ts)return '';try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts))}catch(e){return String(ts).slice(0,10)}}function readCsrf(){var v='';function take(x){if(!v&&x!=null&&String(x).trim())v=String(x).trim()}try{var names=['csrf-token','x-jpmc-csrf-token','_csrf','csrf'];for(var i=0;i<names.length;i++){var m=document.querySelector('meta[name="'+names[i]+'"]');if(m)take(m.getAttribute('content'))}}catch(e){}if(!v){try{var parts=String(document.cookie||'').split(';');var cnames=['x-jpmc-csrf-token','csrf-token','csrf','_csrf','XSRF-TOKEN'];for(var j=0;j<parts.length&&!v;j++){var p=parts[j].trim(),eq=p.indexOf('=');if(eq<0)continue;var n=p.slice(0,eq).trim(),val=p.slice(eq+1);for(var k=0;k<cnames.length;k++){if(n.toLowerCase()===cnames[k].toLowerCase()){try{val=decodeURIComponent(val)}catch(e2){}take(val)}}}}catch(e){}}if(!v){try{var keys=['x-jpmc-csrf-token','csrf-token','csrfToken','_csrf'];for(var a=0;a<keys.length&&!v;a++){var s=null;try{s=sessionStorage.getItem(keys[a])}catch(e3){}if(!s){try{s=localStorage.getItem(keys[a])}catch(e4){}}take(s)}}catch(e){}}if(!v||v==='NONE')return 'NONE';return v}function clientRequestId(){try{if(typeof crypto!=='undefined'&&crypto&&typeof crypto.randomUUID==='function'){var id=crypto.randomUUID();if(id)return id}}catch(e){}return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){var r=Math.random()*16|0,n=c==='x'?r:(r&0x3|0x8);return n.toString(16)})}function chaseError(status){if(status===401||status===403)return 'Chase returned '+status+'. Make sure you\'re signed in on the Chase site and reload the page. Your session may have expired. If you are already signed in, compare this request with the page\'s own customer-offers call in the Network tab. As a fallback, save the raw response and clean it on the install page.';return 'Chase returned '+status+'. Sign in again and retry.'}function scrubOut(v){if(Array.isArray(v))return v.map(scrubOut);if(!v||typeof v!=='object')return v;var o={};Object.keys(v).forEach(function(k){if(/csrf|x-jpmc|request-id|token|identifier|accountnumber|maskedaccount|cookie|authorization|session/i.test(k))return;o[k]=scrubOut(v[k]);});return o}if(!/(^|\.)chase\.com$/i.test(location.hostname)){var e=box('Open the Chase Offers hub and sign in first, then click this bookmark again.',true);setTimeout(function(){e.remove()},9000);return}if(location.hash.indexOf('merchantOffers/offer-hub')===-1){box('This bookmarklet works on the Chase Offers hub: it activates every \u201cAdd to card\u201d offer there, then downloads the list as clean JSON. Taking you to the hub now \u2014 sign in if asked, then click the bookmark again once it loads.');setTimeout(function(){location.assign(HUB)},2600);return}var t=box('Starting\u2026 first, activating any offers that still need it.');var clicked=0;try{function findBtns(){return [].slice.call(document.querySelectorAll('button,a,[role=button]')).filter(function(el){if(el.disabled)return false;var t1=(el.textContent||'').replace(/\s+/g,' ').trim();var t2=(el.getAttribute('aria-label')||'').replace(/\s+/g,' ').trim();return /add to card/i.test(t1)||/add to card/i.test(t2)||/^activate$/i.test(t1)||/^activate$/i.test(t2)})}var guard=0,empty=0;while(guard++<250){var btns=findBtns();if(!btns.length){empty++;window.scrollTo(0,document.body.scrollHeight);await sleep(1300);if(empty>=2)break;continue}empty=0;var b=btns[0];try{b.scrollIntoView({block:'center'})}catch(x){}await sleep(300);b.click();clicked++;t.textContent='Activating offers\u2026 '+clicked+' activated so far. Leave this tab alone until it finishes.';await sleep(1700)}window.scrollTo(0,0);}catch(x){}t.textContent=clicked?('Activated '+clicked+' offer'+(clicked===1?'':'s')+'. Now fetching the full offers list\u2026'):('Nothing needed activating. Fetching the full offers list\u2026');try{var r=await fetch(URL_,{credentials:'include',headers:{Accept:'application/json, text/plain, */*','x-jpmc-csrf-token':readCsrf(),'x-jpmc-channel':'id=C30','x-jpmc-client-request-id':clientRequestId()}});if(!r.ok)throw new Error(chaseError(r.status));var data=await r.json();var out=[];var accts=(data.digitalProfileAccounts||[]).map(function(a){var o={nickname:a.accountNickname||'',productType:a.accountProductClassificationName||''};if(a.accountGroupName)o.group=a.accountGroupName;return o});var mapOk=accts.length===(data.customerOffers||[]).length&&accts.length>0;(data.customerOffers||[]).forEach(function(g,gi){(g.offers||[]).forEach(function(o){var md=o.merchantDetails||{},od=o.offerDetails||{},dd=o.offerDisplayDetails||{};var opts=(od.offerOptions||[]).map(function(x){return{rewardType:x.offerRewardTypeCode,rewardAmount:x.offerAmount,maxReward:x.maximumRewardOfferAmount,minSpend:x.minimumSpendingAmount}});var it={merchant:md.merchantName||'',status:o.offerStatusName||'',categories:(o.offerCategories||[]).map(function(c){return c.offerCategoryName}).filter(Boolean),headline:dd.offerHeaderText||dd.shortMessageText||'',summary:strip(dd.preMessageText||''),reward:short(strip(dd.rewardDescriptionText||dd.postMessageText||''))};if(opts.length===1){it.rewardType=opts[0].rewardType;it.rewardAmount=opts[0].rewardAmount;it.maxReward=opts[0].maxReward;it.minSpend=opts[0].minSpend}else if(opts.length>1){it.rewardOptions=opts}it.starts=ddate(od.offerStartTimestamp||'');it.expires=ddate(od.offerEndTimestamp||'');if(typeof od.remainingDaysCount==='number')it.daysLeft=od.remainingDaysCount;var tm=strip(dd.termsAndConditionsText||'');var fr=strip(dd.rewardDescriptionText||dd.postMessageText||'');if(tm&&fr.indexOf(tm)===-1)it.terms=tm;if(mapOk)it.account=accts[gi].nickname;out.push(it)})});if(!out.length)throw new Error('No offers found in the Chase response. Open your Offers page once, then retry.');var clean={exportedAt:new Date().toISOString(),source:'Chase Offers',accounts:accts,activatedViaBookmarklet:clicked,count:out.length,offers:out};var blob=new Blob([JSON.stringify(scrubOut(clean),null,2)],{type:'application/json'});var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download='chase-offers-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);console.info('Chase Offers: done. Activated '+clicked+', downloaded '+out.length+' offers. The file has no session tokens or account IDs.');t.textContent='Done \u2014 '+clicked+' activated, '+out.length+' offers downloaded as a clean JSON file. No tokens or account IDs included.';setTimeout(function(){t.remove()},8000);}catch(e){var failMsg='Activation finished ('+clicked+'), but the download failed: '+(e&&e.message?e.message:e);console.error(failMsg);t.textContent=failMsg;t.style.background='#9e2b25';setTimeout(function(){t.remove()},9000)}})();
+</script>
+
 <script>
 (function(){
   "use strict";
@@ -361,6 +365,18 @@
       return o;
     });
   }
+  function scrubKeys(v){
+    // Same denylist as the bookmarklet: request headers and Chase identifiers
+    // cannot be copied into the cleaned file, even if a future edit spreads them.
+    if(Array.isArray(v)) return v.map(scrubKeys);
+    if(!v || typeof v !== "object") return v;
+    var o = {};
+    Object.keys(v).forEach(function(k){
+      if(/csrf|x-jpmc|request-id|token|identifier|accountnumber|maskedaccount|cookie|authorization|session/i.test(k)) return;
+      o[k] = scrubKeys(v[k]);
+    });
+    return o;
+  }
   function cleanOffers(data){
     var groups = (data && data.customerOffers) || [];
     var accounts = cleanAccounts(data);
@@ -392,7 +408,7 @@
         out.push(item);
       });
     });
-    return { exportedAt: new Date().toISOString(), source: "Chase Offers", accounts: accounts, count: out.length, offers: out };
+    return scrubKeys({ exportedAt: new Date().toISOString(), source: "Chase Offers", accounts: accounts, count: out.length, offers: out });
   }
   function fmtBytes(n){ if(n < 1024) return n + " B"; if(n < 1024*1024) return (n/1024).toFixed(1).replace(/\.0$/,"") + " KB"; return (n/1024/1024).toFixed(2) + " MB"; }
   function downloadJson(obj, filename){
@@ -405,41 +421,10 @@
   }
   function todayName(){ return "chase-offers-" + new Date().toISOString().slice(0,10) + ".json"; }
 
-  /* ---------- Bookmarklet source ---------- */
-  // Readable single-purpose script; assigned as a javascript: URL below.
-  var BOOKMARKLET = [
-    "(async function(){",
-    "var HUB='https://secure.chase.com/web/auth/dashboard#/dashboard/merchantOffers/offer-hub';",
-    "var URL_='https://secure.chase.com/svc/gw/mkt/secure/gateway/ccb/marketing/offer-management/digital-customer-targeted-offers/v3/customer-offers?offer-count=&offerStatusNameList=NEW,ACTIVATED,SERVED&source-application-system-name=CHASE_WEB&source-request-component-name=OFFERS_HUB_ALL';",
-    "function box(m,err){var d=document.createElement('div');d.textContent=m;d.style.cssText='position:fixed;z-index:2147483647;right:16px;bottom:16px;max-width:360px;padding:14px 16px;border-radius:10px;font:14px/1.45 system-ui,sans-serif;color:#fff;background:'+(err?'#9e2b25':'#0b2341')+';box-shadow:0 10px 30px rgba(0,0,0,.3)';document.body.appendChild(d);return d}",
-    "function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}",
-    "function strip(s){if(!s)return '';var t=String(s).replace(/<br\\s*\\/?>/gi,'\\n').replace(/<[^>]*>/g,' ');var ta=document.createElement('textarea');ta.innerHTML=t;return ta.value.replace(/\\s+/g,' ').trim()}",
-    "function short(s){if(!s||s.length<=340)return s||'';var i=s.indexOf('. ',40);if(i>40&&i<=340)return s.slice(0,i+1);var c=s.slice(0,340),j=c.lastIndexOf('. ');if(j>60)return c.slice(0,j+1);j=c.lastIndexOf(' ');return (j>60?c.slice(0,j):c).trim()}",
-    "function ddate(ts){if(!ts)return '';try{return new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(ts))}catch(e){return String(ts).slice(0,10)}}",
-    "if(!/(^|\\.)chase\\.com$/i.test(location.hostname)){var e=box('Open the Chase Offers hub and sign in first, then click this bookmark again.',true);setTimeout(function(){e.remove()},9000);return}",
-    "if(location.hash.indexOf('merchantOffers/offer-hub')===-1){box('This bookmarklet works on the Chase Offers hub: it activates every \\u201cAdd to card\\u201d offer there, then downloads the list as clean JSON. Taking you to the hub now \\u2014 sign in if asked, then click the bookmark again once it loads.');setTimeout(function(){location.assign(HUB)},2600);return}",
-    "var t=box('Starting\\u2026 first, activating any offers that still need it.');",
-    "var clicked=0;",
-    "try{",
-    "function findBtns(){return [].slice.call(document.querySelectorAll('button,a,[role=button]')).filter(function(el){if(el.disabled)return false;var t1=(el.textContent||'').replace(/\\s+/g,' ').trim();var t2=(el.getAttribute('aria-label')||'').replace(/\\s+/g,' ').trim();return /add to card/i.test(t1)||/add to card/i.test(t2)||/^activate$/i.test(t1)||/^activate$/i.test(t2)})}",
-    "var guard=0,empty=0;",
-    "while(guard++<250){var btns=findBtns();if(!btns.length){empty++;window.scrollTo(0,document.body.scrollHeight);await sleep(1300);if(empty>=2)break;continue}empty=0;var b=btns[0];try{b.scrollIntoView({block:'center'})}catch(x){}await sleep(300);b.click();clicked++;t.textContent='Activating offers\\u2026 '+clicked+' activated so far. Leave this tab alone until it finishes.';await sleep(1700)}",
-    "window.scrollTo(0,0);",
-    "}catch(x){}",
-    "t.textContent=clicked?('Activated '+clicked+' offer'+(clicked===1?'':'s')+'. Now fetching the full offers list\\u2026'):('Nothing needed activating. Fetching the full offers list\\u2026');",
-    "try{",
-    "var r=await fetch(URL_,{credentials:'include',headers:{Accept:'application/json'}});",
-    "if(!r.ok)throw new Error('Chase returned '+r.status+'. Sign in again and retry.');",
-    "var data=await r.json();var out=[];var accts=(data.digitalProfileAccounts||[]).map(function(a){var o={nickname:a.accountNickname||'',productType:a.accountProductClassificationName||''};if(a.accountGroupName)o.group=a.accountGroupName;return o});var mapOk=accts.length===(data.customerOffers||[]).length&&accts.length>0;",
-    "(data.customerOffers||[]).forEach(function(g,gi){(g.offers||[]).forEach(function(o){var md=o.merchantDetails||{},od=o.offerDetails||{},dd=o.offerDisplayDetails||{};var opts=(od.offerOptions||[]).map(function(x){return{rewardType:x.offerRewardTypeCode,rewardAmount:x.offerAmount,maxReward:x.maximumRewardOfferAmount,minSpend:x.minimumSpendingAmount}});var it={merchant:md.merchantName||'',status:o.offerStatusName||'',categories:(o.offerCategories||[]).map(function(c){return c.offerCategoryName}).filter(Boolean),headline:dd.offerHeaderText||dd.shortMessageText||'',summary:strip(dd.preMessageText||''),reward:short(strip(dd.rewardDescriptionText||dd.postMessageText||''))};if(opts.length===1){it.rewardType=opts[0].rewardType;it.rewardAmount=opts[0].rewardAmount;it.maxReward=opts[0].maxReward;it.minSpend=opts[0].minSpend}else if(opts.length>1){it.rewardOptions=opts}it.starts=ddate(od.offerStartTimestamp||'');it.expires=ddate(od.offerEndTimestamp||'');if(typeof od.remainingDaysCount==='number')it.daysLeft=od.remainingDaysCount;var tm=strip(dd.termsAndConditionsText||'');var fr=strip(dd.rewardDescriptionText||dd.postMessageText||'');if(tm&&fr.indexOf(tm)===-1)it.terms=tm;if(mapOk)it.account=accts[gi].nickname;out.push(it)})});",
-    "if(!out.length)throw new Error('No offers found in the Chase response. Open your Offers page once, then retry.');",
-    "var clean={exportedAt:new Date().toISOString(),source:'Chase Offers',accounts:accts,activatedViaBookmarklet:clicked,count:out.length,offers:out};",
-    "var blob=new Blob([JSON.stringify(clean,null,2)],{type:'application/json'});var u=URL.createObjectURL(blob);var a=document.createElement('a');a.href=u;a.download='chase-offers-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);",
-    "t.textContent='Done \\u2014 '+clicked+' activated, '+out.length+' offers downloaded as a clean JSON file. No tokens or account IDs included.';setTimeout(function(){t.remove()},8000);",
-    "}catch(e){t.textContent='Activation finished ('+clicked+'), but the download failed: '+(e&&e.message?e.message:e);t.style.background='#9e2b25';setTimeout(function(){t.remove()},9000)}",
-    "})();"
-  ].join("");
-  var bookmarkletHref = "javascript:" + BOOKMARKLET;
+  /* ---------- Bookmarklet source (kept identical to bookmarklet.js) ---------- */
+  var sourceNode = document.getElementById("bookmarklet-source");
+  var BOOKMARKLET = (sourceNode && sourceNode.textContent || "").trim();
+  var bookmarkletHref = "javascript:" + encodeURIComponent(BOOKMARKLET);
   var link = document.getElementById("bookmarklet");
   link.setAttribute("href", bookmarkletHref);
   link.addEventListener("click", function(e){
